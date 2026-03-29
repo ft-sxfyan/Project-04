@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SKIES — Weather</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<link rel="shortcut icon" href="/Image/weather.svg" type="image/x-icon">
+</head>
+<body>
+
+<div class="sky" id="sky"></div>
+<canvas id="stars-canvas"></canvas>
+<div class="particles" id="particles"></div>
+<div class="fog-layer" id="fog"></div>
+<div class="sun"  id="sun"></div>
+<div class="moon" id="moon"></div>
+<div class="lightning" id="lightning"></div>
+
+<div class="app">
+  <div class="search-bar">
+    <input class="search-input" id="search-input" type="text" placeholder="Search city…" autocomplete="off"/>
+    <button class="search-btn" id="search-btn">🔍</button>
+  </div>
+
+  <div class="city-tabs" id="city-tabs"></div>
+
+  <div id="error-msg" class="error-msg glass"></div>
+
+  <div id="loading" class="loading glass" style="display:none">
+    <div class="loading-spinner"></div>
+    <p>Fetching weather…</p>
+  </div>
+
+  <div id="weather-content" style="display:contents">
+    <div class="main-card glass" id="main-card">
+      <div class="location-row">
+        <div class="location-name" id="loc-name">—</div>
+        <button class="loc-pin" id="loc-pin" title="Use my location">📍</button>
+      </div>
+      <div class="location-sub" id="loc-sub">Search a city to get started</div>
+      <div class="temp-row">
+        <div class="temp-big" id="temp-big">—</div>
+        <button class="temp-unit" id="temp-unit">°C</button>
+      </div>
+      <div class="condition-row">
+        <div class="cond-icon" id="cond-icon">🌤</div>
+        <div class="cond-text" id="cond-text">—</div>
+      </div>
+      <div class="temp-range">
+        <span>↑ <strong id="temp-hi">—</strong></span>
+        <span>↓ <strong id="temp-lo">—</strong></span>
+        <span>Feels <strong id="feels">—</strong></span>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card glass"><div class="stat-icon">💧</div><div class="stat-val" id="s-hum">—</div><div class="stat-lbl">Humidity</div></div>
+      <div class="stat-card glass"><div class="stat-icon">🌬</div><div class="stat-val" id="s-wind">—</div><div class="stat-lbl">Wind</div></div>
+      <div class="stat-card glass"><div class="stat-icon">👁</div><div class="stat-val" id="s-vis">—</div><div class="stat-lbl">Visibility</div></div>
+    </div>
+
+    <div class="hourly-section">
+      <div class="section-title">Hourly Forecast</div>
+      <div class="hourly-scroll" id="hourly-scroll"></div>
+    </div>
+
+    <div class="weekly-section">
+      <div class="section-title">7-Day Forecast</div>
+      <div class="week-card glass" id="week-card"></div>
+    </div>
+
+    <div class="details-section">
+      <div class="section-title">Details</div>
+      <div class="details-grid">
+        <div class="detail-card glass">
+          <div class="detail-lbl">UV Index</div>
+          <div class="detail-val" id="d-uv">—</div>
+          <div class="uv-bar"><div class="uv-dot" id="uv-dot" style="left:0%"></div></div>
+          <div class="detail-sub" id="d-uv-lbl">—</div>
+        </div>
+        <div class="detail-card glass">
+          <div class="detail-lbl">Pressure</div>
+          <div class="detail-val" id="d-pres">—</div>
+          <div class="detail-sub" id="d-pres-lbl">—</div>
+        </div>
+        <div class="detail-card glass">
+          <div class="detail-lbl">Wind Direction</div>
+          <div class="compass"><div class="compass-needle" id="compass-needle"></div></div>
+          <div class="detail-val" style="font-size:16px" id="d-wdir">—</div>
+        </div>
+        <div class="detail-card glass">
+          <div class="detail-lbl">Sun</div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.5)">
+            <span>🌅 <span id="d-rise">—</span></span>
+            <span>🌇 <span id="d-set">—</span></span>
+          </div>
+          <div class="sun-bar"><div class="sun-progress" id="sun-prog" style="width:0%"></div><div class="sun-dot" id="sun-dot" style="left:0%"></div></div>
+          <div class="detail-sub" id="d-daylen">—</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="unit-toggle">
+      <span>°F</span>
+      <div class="toggle-track c-active" id="unit-toggle"><div class="toggle-thumb"></div></div>
+      <span>°C</span>
+    </div>
+  </div>
+</div>
+
+<script src="/script.js"></script>
+</body>
+</html>
